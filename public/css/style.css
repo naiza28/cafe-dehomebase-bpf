@@ -1,0 +1,200 @@
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #faf7f2;
+    color: #222;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header & Navbar Coklat BreadLine */
+.header-top {
+    background-color: #6f4e37;
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.navbar {
+    background-color: #7b583f;
+    padding: 12px 10px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: opacity 0.2s;
+}
+
+.navbar a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* Container & Card Putih */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+    flex: 1;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 25px 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    margin-bottom: 25px;
+}
+
+.card h2 {
+    margin-bottom: 18px;
+    font-size: 22px;
+    color: #1a1a1a;
+}
+
+/* Grid Statistik Dashboard */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card p {
+    font-size: 14px;
+    color: #555;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.stat-card h1 {
+    font-size: 32px;
+    color: #111;
+}
+
+/* Tombol-Tombol */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-tambah {
+    background-color: #5ea353;
+    color: white;
+    margin-bottom: 18px;
+}
+.btn-tambah:hover {
+    background-color: #4d8a43;
+}
+
+.btn-edit {
+    background-color: #f4c842;
+    color: #222;
+    padding: 6px 12px;
+}
+.btn-edit:hover {
+    background-color: #e0b42f;
+}
+
+.btn-hapus {
+    background-color: #d94343;
+    color: white;
+    padding: 6px 12px;
+}
+.btn-hapus:hover {
+    background-color: #be3333;
+}
+
+/* Tabel */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table th {
+    background-color: #634632;
+    color: white;
+    padding: 13px 15px;
+    text-align: left;
+    font-size: 14px;
+}
+
+table td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+table tr:hover {
+    background-color: #fdfbf7;
+}
+
+/* Form Input */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.alert-success {
+    background-color: #dff0d8;
+    color: #3c763d;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+/* Footer */
+.footer {
+    background-color: #6f4e37;
+    color: white;
+    text-align: center;
+    padding: 16px;
+    font-size: 14px;
+    margin-top: auto;
+}
