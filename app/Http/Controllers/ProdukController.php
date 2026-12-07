@@ -12,14 +12,14 @@ class ProdukController extends Controller
 {
     public function index()
     {
-        $produks = Produk::with('kategori')->orderBy('kategori_id')->get();
-        return view('produk.index', compact('produks'));
+        $kategoris = Kategori::with('produks')->get();
+        return view('produk.index', compact('kategoris'));
     }
 
     public function create()
     {
         if (Auth::user()->role !== 'admin') {
-            return redirect()->route('produk.index')->with('error', 'Akses ditolak: Hanya Owner yang dapat menambah menu baru.');
+            return redirect()->route('produk.index')->with('error', 'Akses ditolak: Hanya Owner yang dapat menambah menu.');
         }
         $kategoris = Kategori::all();
         return view('produk.create', compact('kategoris'));
@@ -62,7 +62,7 @@ class ProdukController extends Controller
         if (Auth::user()->role !== 'admin') {
             $request->validate(['stok' => 'required|integer|min:0']);
             $produk->update(['stok' => $request->stok]);
-            return redirect()->route('produk.index')->with('success', 'Stok menu berhasil diperbarui oleh Kasir.');
+            return redirect()->route('produk.index')->with('success', 'Status ketersediaan menu berhasil diperbarui.');
         }
 
         $data = $request->validate([
