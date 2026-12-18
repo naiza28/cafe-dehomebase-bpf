@@ -9,6 +9,15 @@ use App\Http\Controllers\ProdukController;
 use App\Models\Meja;
 use App\Models\Produk;
 use Illuminate\Support\Facades\Route;
+use App\Models\Kategori;
+
+// Halaman Katalog Publik untuk Pelanggan (Tanpa Login)
+Route::get('/', function () {
+    $kategoris = Kategori::with('produks')->get();
+    $mejaTersedia = Meja::where('status', 'tersedia')->count();
+    $totalMeja = Meja::count();
+    return view('welcome', compact('kategoris', 'mejaTersedia', 'totalMeja'));
+})->name('home');
 
 // Autentikasi Login & Logout
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -34,10 +43,6 @@ Route::middleware('auth')->group(function () {
             'signatureMenus'
         ));
     })->name('dashboard');
-
-    Route::get('/', function () {
-        return redirect()->route('dashboard');
-    });
 
     // Modul Meja
     Route::get('/meja', [MejaController::class, 'index'])->name('meja.index');
