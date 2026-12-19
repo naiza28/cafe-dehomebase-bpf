@@ -20,6 +20,11 @@
     padding: 0;
 }
 
+html {
+    overflow-y: scroll;
+    color-scheme: dark;
+}
+
 body {
     font-family: "Plus Jakarta Sans", sans-serif;
     background-color: var(--bg-mocha-dark) !important;
@@ -103,8 +108,7 @@ h3,
 .navbar {
     display: flex;
     align-items: center;
-    gap: 18px;
-    flex-wrap: nowrap;
+    gap: 45px;
 }
 
 .navbar a {
@@ -169,13 +173,12 @@ h3,
     color: #fff;
 }
 
-/* --- Container & Cards --- */
 .container {
     width: 100%;
-    max-width: 1200px;
-    margin: 30px auto;
+    max-width: 1000px;
+    margin: 30px auto 40px;
     padding: 0 24px;
-    flex: 1;
+    flex: none;
 }
 
 .card {
@@ -300,6 +303,19 @@ textarea {
     border-radius: 10px;
     font-family: inherit;
     font-size: 14px;
+    color-scheme: dark;
+    accent-color: var(--accent-gold);
+}
+
+select option {
+    background-color: #1c120e;
+    color: #faf3eb;
+}
+
+select option:hover,
+select option:checked {
+    background-color: var(--accent-caramel);
+    color: #faf3eb;
 }
 
 input:focus,
@@ -321,14 +337,14 @@ textarea:focus {
             rgba(18, 12, 9, 0.86) 46%,
             rgba(18, 12, 9, 0.25) 100%
         ),
-        url("../images/hero-coffee.jpg.jpeg") center right / cover no-repeat;
+        url("../images/login-bg.jpg") center right / cover no-repeat;
     padding: 58px 48px;
     border: 1px solid var(--border-latte);
     border-bottom: none;
 }
 
 .hero-eyebrow {
-    font-size: 11px;
+    font-size: 20px;
     font-weight: 700;
     letter-spacing: 2.2px;
     text-transform: uppercase;
@@ -521,7 +537,11 @@ textarea:focus {
 .stat-mini-box strong {
     font-family: "Playfair Display", Georgia, serif;
     font-size: 20px;
-    color: var(--accent-gold);
+    color: #faf3eb;
+}
+
+.stat-mini-value {
+    color: #faf3eb !important;
 }
 
 .alert-success {
@@ -538,7 +558,7 @@ textarea:focus {
     border-top: 1px solid var(--border-latte);
     text-align: center;
     padding: 26px 20px;
-    margin-top: 40px;
+    margin-top: 24px;
     color: var(--text-latte);
     font-size: 13px;
 }

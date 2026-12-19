@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="card" style="max-width: 550px; margin: 0 auto;">
-        <h2>✏️ Edit Kategori Menu</h2>
+        <h2> Edit Kategori Menu</h2>
         <form action="{{ route('kategori.update', $kategori->id) }}" method="POST">
             @csrf @method('PUT')
             <div class="form-group">

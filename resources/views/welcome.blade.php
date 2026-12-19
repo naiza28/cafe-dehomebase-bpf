@@ -20,20 +20,20 @@
         <div class="header-inner">
             <a href="{{ route('home') }}" class="brand-logo">
                 <span class="brand-title">Cafe De’Homebase</span>
-                <span class="brand-tagline">TASTE THE MOMENT</span>
+                <span class="brand-tagline">NIKMATI SETIAP MOMEN</span>
             </a>
 
             <nav class="navbar">
-                <a href="{{ route('home') }}">Dashboard</a>
-                <a href="{{ route('menu.publik') }}" style="color: var(--accent-gold);">Daftar Menu</a>
-                <a href="{{ route('home') }}#info-kafe">Ketersediaan & Lokasi</a>
+                <a href="{{ route('home') }}">Beranda</a>
+                <a href="{{ route('menu.publik') }}" style="color: var(--accent-gold);">Menu</a>
+                <a href="{{ route('home') }}#info-kafe">Meja & Lokasi</a>
             </nav>
 
             <div class="user-actions">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="btn btn-tambah" style="margin-bottom:0;">Lanjut Login →</a>
+                    <a href="{{ route('dashboard') }}" class="btn btn-tambah" style="margin-bottom:0;">Masuk Staf →</a>
                 @else
-                    <a href="{{ route('login') }}" class="user-badge">Staff Login</a>
+                    <a href="{{ route('login') }}" class="user-badge">Masuk Staf</a>
                 @endauth
             </div>
         </div>
@@ -42,38 +42,66 @@
     <main class="container">
         {{-- Hero Banner Pelanggan --}}
         <section class="hero-banner">
-            <span class="hero-eyebrow">WELCOME TO CAFÉ DE'HOMEBASE</span>
-            <h1 class="hero-title">Sweet Moments Start Here.</h1>
+            <span class="hero-eyebrow" style="margin-bottom: 4px;">
+                SELAMAT DATANG DI CAFE DE'HOMEBASE
+            </span>
+            <h1 class="hero-title">Momen Manis Dimulai di Sini.</h1>
             <p class="hero-desc">
-                Nikmati racikan kopi pilihan Nusantara dan sajian spesial kami. Cek ketersediaan menu dan meja secara
-                langsung sebelum memesan di kasir.
+                Nikmati seduhan kopi pilihan dan menu andalan kami. Cek ketersediaan menu serta meja langsung dari sini
+                sebelum memesan di kasir.
             </p>
             <div class="hero-cta-group">
-                <a href="{{ route('menu.publik') }}" class="btn-hero-primary">Lihat Daftar Menu →</a>
+                <a href="{{ route('menu.publik') }}" class="btn-hero-primary">Jelajahi Menu →</a>
             </div>
         </section>
 
         {{-- Strip Info Live --}}
         <section class="cream-strip">
             <div class="strip-item">
-                <div class="strip-icon">🪑</div>
+                <div class="strip-icon"
+                    style="background: rgba(26, 18, 13, 0.08); display: flex; align-items: center; justify-content: center;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a120d"
+                        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" />
+                        <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z" />
+                        <path d="M5 18v2" />
+                        <path d="M19 18v2" />
+                    </svg>
+                </div>
                 <div>
                     <h4>{{ $mejaTersedia }} / {{ $totalMeja }} Meja Kosong</h4>
-                    <p>Status kapasitas meja real-time</p>
+                    <p>Update ketersediaan langsung</p>
                 </div>
             </div>
             <div class="strip-item">
-                <div class="strip-icon">☕</div>
+                <div class="strip-icon"
+                    style="background: rgba(26, 18, 13, 0.08); display: flex; align-items: center; justify-content: center;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a120d"
+                        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                        <line x1="6" y1="2" x2="6" y2="4" />
+                        <line x1="10" y1="2" x2="10" y2="4" />
+                        <line x1="14" y1="2" x2="14" y2="4" />
+                    </svg>
+                </div>
                 <div>
-                    <h4>Freshly Brewed</h4>
-                    <p>Diracik segar saat kamu memesan</p>
+                    <h4>Diseduh Hangat dan Segar</h4>
+                    <p>Dibuat langsung saat dipesan</p>
                 </div>
             </div>
             <div class="strip-item">
-                <div class="strip-icon">✨</div>
+                <div class="strip-icon"
+                    style="background: rgba(26, 18, 13, 0.08); display: flex; align-items: center; justify-content: center;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a120d"
+                        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                    </svg>
+                </div>
                 <div>
-                    <h4>Quality Beans</h4>
-                    <p>Biji kopi pilihan terbaik Nusantara</p>
+                    <h4>Biji Kopi Pilihan</h4>
+                    <p>Racikan lokal berkualitas</p>
                 </div>
             </div>
         </section>
@@ -83,38 +111,48 @@
             <div class="section-header-row"
                 style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;">
                 <div>
-                    <span class="hero-eyebrow">OUR MENU</span>
-                    <h2 style="font-size: 32px;">Menu Kami</h2>
+                    <span class="hero-eyebrow">KATEGORI MENU KAMI</span>
+                    <h2 style="font-size: 32px;">Pilihan Menu Andalan</h2>
                 </div>
                 <a href="{{ route('menu.publik') }}" class="btn-hero-outline"
-                    style="padding: 10px 20px; font-size: 13px;">Lihat Semua Menu →</a>
+                    style="
+        padding: 10px 20px;
+        font-size: 13px;
+        border: 1px solid #d4a359;
+        color: #faf3eb;
+        background: transparent;
+        transition: background 0.2s, color 0.2s;
+    "
+                    onmouseover="this.style.background='#d4a359'; this.style.color='#120c09'"
+                    onmouseout="this.style.background='transparent'; this.style.color='#faf3eb'">
+                    Lihat Semua Menu →
+                </a>
             </div>
-
             <div
                 style="
-    display: flex;
-    gap: 20px;
-    overflow-x: auto;
-    padding-bottom: 16px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: #d4a359 #1a120e;
-">
+                    display: flex;
+                    gap: 20px;
+                    overflow-x: auto;
+                    padding-bottom: 16px;
+                    scroll-snap-type: x mandatory;
+                    scrollbar-width: thin;
+                    scrollbar-color: #d4a359 #1a120e;
+                ">
                 @foreach ($kategoris as $kategori)
                     @php
                         $fotoKategori = $kategori->produks->first()?->gambar;
                     @endphp
                     <a href="{{ route('menu.publik') }}#kategori-{{ $kategori->id }}" class="menu-showcase-card"
                         style="
-                flex: 0 0 260px;
-                scroll-snap-align: start;
-                text-decoration: none;
-                color: inherit;
-                display: block;
-                overflow: hidden;
-                border: 1px solid var(--border-latte);
-                transition: transform 0.2s, border-color 0.2s;
-            ">
+                            flex: 0 0 calc((100% - 60px) / 4);
+                            scroll-snap-align: start;
+                            text-decoration: none;
+                            color: inherit;
+                            display: block;
+                            overflow: hidden;
+                            border: 1px solid var(--border-latte);
+                            transition: transform 0.2s, border-color 0.2s;
+                        ">
                         @if ($fotoKategori)
                             <img src="{{ asset('storage/' . $fotoKategori) }}" alt="{{ $kategori->nama_kategori }}"
                                 class="menu-showcase-img">
@@ -128,7 +166,7 @@
                                 {{ $kategori->nama_kategori }}
                             </h3>
                             <p style="font-size: 13px; color: var(--text-latte);">
-                                {{ $kategori->produks_count }} pilihan menu
+                                {{ $kategori->produks_count }} menu
                             </p>
                         </div>
                     </a>
@@ -152,9 +190,9 @@
             ">
                 {{-- Kolom Kiri: Lokasi & Jam Buka --}}
                 <div>
-                    <span class="hero-eyebrow" style="letter-spacing: 2px;">VISIT US</span>
+                    <span class="hero-eyebrow" style="letter-spacing: 2px;">KUNJUNGI KAMI</span>
                     <h2 style="font-size: 32px; margin: 6px 0 18px; color: #faf3eb; line-height: 1.2;">
-                        Kunjungi Café De’Homebase
+                        Mampir ke Cafe De’Homebase
                     </h2>
 
                     <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 26px;">
@@ -169,7 +207,7 @@
                         <div style="display: flex; align-items: center; gap: 12px;">
                             <span style="color: #d4a359; font-size: 16px;">◷</span>
                             <p style="margin: 0; color: rgba(250, 243, 235, 0.85); font-size: 14.5px;">
-                                Setiap Hari • <strong style="color: #faf3eb;">10.00 – 23.00 WIB</strong>
+                                Buka Setiap Hari • <strong style="color: #faf3eb;">10.00 – 23.00 WIB</strong>
                             </p>
                         </div>
                     </div>
@@ -208,7 +246,7 @@
                         </h4>
                         <span
                             style="font-size: 11px; color: #d4a359; border: 1px solid rgba(212, 163, 89, 0.35); padding: 3px 10px; border-radius: 999px; font-weight: 600;">
-                            PAY-FIRST
+                            BAYAR DI KASIR
                         </span>
                     </div>
 
@@ -218,9 +256,9 @@
                                 style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: rgba(212, 163, 89, 0.65); line-height: 1;">01</span>
                             <div>
                                 <div style="font-size: 14px; font-weight: 600; color: #faf3eb; margin-bottom: 2px;">
-                                    Pilih Menu Favorit</div>
-                                <div style="font-size: 13px; color: rgba(250, 243, 235, 0.65);">Cek katalog dan pastikan
-                                    menu berstatus <em>Tersedia</em>.</div>
+                                    Pilih Menu Favoritmu</div>
+                                <div style="font-size: 13px; color: rgba(250, 243, 235, 0.65);">Lihat daftar menu dan
+                                    pastikan statusnya masih tersedia.</div>
                             </div>
                         </div>
 
@@ -230,8 +268,8 @@
                             <div>
                                 <div style="font-size: 14px; font-weight: 600; color: #faf3eb; margin-bottom: 2px;">
                                     Pesan & Bayar di Kasir</div>
-                                <div style="font-size: 13px; color: rgba(250, 243, 235, 0.65);">Sebutkan pesananmu di
-                                    meja kasir dan selesaikan pembayaran.</div>
+                                <div style="font-size: 13px; color: rgba(250, 243, 235, 0.65);">Sampaikan pesanan Anda
+                                    dan selesaikan pembayaran di kasir.</div>
                             </div>
                         </div>
 
@@ -240,9 +278,9 @@
                                 style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: rgba(212, 163, 89, 0.65); line-height: 1;">03</span>
                             <div>
                                 <div style="font-size: 14px; font-weight: 600; color: #faf3eb; margin-bottom: 2px;">
-                                    Duduk & Nikmati</div>
-                                <div style="font-size: 13px; color: rgba(250, 243, 235, 0.65);">Pilih meja yang kosong,
-                                    pesananmu segera kami antar.</div>
+                                    Duduk Santai & Nikmati</div>
+                                <div style="font-size: 13px; color: rgba(250, 243, 235, 0.65);">Pilih meja yang
+                                    kosong, dan pesanan akan kami antar langsung.</div>
                             </div>
                         </div>
                     </div>
@@ -251,10 +289,7 @@
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="footer-brand">Café De’Homebase</div>
-        <p>© 2026 Café De'Homebase — Jl. Asrama Tribrata, Duri, Riau • Crafted with Passion & Care</p>
-    </footer>
+    @include('partials.footer')
 
 </body>
 

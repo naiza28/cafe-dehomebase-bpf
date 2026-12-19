@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="card" style="max-width: 550px; margin: 0 auto;">
-        <h2>➕ Tambah Kategori Menu</h2>
+        <h2>Tambah Kategori Menu</h2>
         <form action="{{ route('kategori.store') }}" method="POST">
             @csrf
             <div class="form-group">

@@ -10,40 +10,42 @@
         </div>
     @endif
 
-    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-        <div>
-            <h2 style="margin-bottom:4px;">🍹 Katalog Kategori & Menu Café De'Homebase</h2>
-            <p style="color:#666; font-size:14px;">Kelola kategori, daftar menu, dan status ketersediaan menu.</p>
+    @if (auth()->user()->role === 'admin')
+        <div
+            style="display:flex; justify-content:flex-end; align-items:center; gap:10px; margin-bottom:16px; flex-wrap:wrap;">
+            <a href="{{ route('kategori.create') }}" class="btn" style="background:#6f4e37; color:white; margin-bottom:0;">+
+                Tambah Kategori</a>
+            <a href="{{ route('produk.create') }}" class="btn btn-tambah" style="margin-bottom:0;">+ Tambah Menu</a>
         </div>
-        @if (auth()->user()->role === 'admin')
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <a href="{{ route('kategori.create') }}" class="btn" style="background:#6f4e37; color:white;">+ Tambah
-                    Kategori</a>
-                <a href="{{ route('produk.create') }}" class="btn btn-tambah" style="margin-bottom:0;">+ Tambah Menu</a>
-            </div>
-        @endif
-    </div>
+    @endif
 
     @foreach ($kategoris as $k)
         <div class="card">
             <div
-                style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; padding-bottom:14px; margin-bottom:16px; border-bottom:2px solid #f0e6dc;">
+                style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid rgba(212,163,89,0.18);">
                 <div>
-                    <h3 style="font-size:20px; color:#4a3525; margin-bottom:4px;">
-                        📂 {{ $k->nama_kategori }}
+                    <h3
+                        style="font-size:20px; color:#faf3eb; margin-bottom:4px; display:flex; align-items:center; gap:8px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4a359"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+                        </svg>
+                        {{ $k->nama_kategori }}
                         <span
-                            style="background:#f3ece4; color:#6f4e37; font-size:12px; padding:3px 9px; border-radius:12px; margin-left:6px;">
+                            style="background:rgba(212,163,89,0.16); color:#f3c97a; font-size:12px; padding:3px 9px; border-radius:12px; margin-left:4px; font-weight:600;">
                             {{ $k->produks->count() }} Menu
                         </span>
                     </h3>
-                    <p style="color:#666; font-size:14px;">{{ $k->deskripsi ?? 'Tidak ada deskripsi kategori.' }}</p>
+                    <p style="color:#c4b5a5; font-size:14px;">{{ $k->deskripsi ?? 'Belum ada deskripsi kategori.' }}</p>
                 </div>
 
                 @if (auth()->user()->role === 'admin')
                     <div style="display:flex; gap:6px;">
                         <a href="{{ route('kategori.edit', $k->id) }}" class="btn btn-edit" style="font-size:12px;">Edit
                             Kategori</a>
-                        <form action="{{ route('kategori.destroy', $k->id) }}" method="POST" style="display:inline;">
+                        <form action="{{ route('kategori.destroy', $k->id) }}" method="POST"
+                            style="display:inline; margin:0;">
                             @csrf @method('DELETE')
                             <button type="submit" class="btn btn-hapus" style="font-size:12px;"
                                 onclick="return confirm('Hapus kategori {{ $k->nama_kategori }} beserta seluruh menu di dalamnya?')">Hapus
@@ -61,7 +63,7 @@
                         <th>Nama Menu & Deskripsi</th>
                         <th style="width:130px;">Harga</th>
                         <th style="width:135px;">Status</th>
-                        <th style="width:165px;">Aksi</th>
+                        <th style="width:185px;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -71,46 +73,57 @@
                             <td>
                                 @if ($p->gambar)
                                     <img src="{{ asset('storage/' . $p->gambar) }}" alt="{{ $p->nama_produk }}"
-                                        style="width:55px; height:55px; object-fit:cover; border-radius:8px;">
+                                        style="width:55px; height:55px; object-fit:cover; border-radius:8px; display:block;">
                                 @else
-                                    <span style="color:#999; font-size:12px;">No Foto</span>
+                                    <div
+                                        style="width:55px; height:55px; border-radius:8px; background:rgba(250,243,235,0.06); border:1px dashed rgba(212,163,89,0.25); display:flex; align-items:center; justify-content:center; text-align:center; font-size:10px; color:#c4b5a5; line-height:1.2;">
+                                        Tanpa<br>Foto
+                                    </div>
                                 @endif
                             </td>
                             <td>
                                 <strong>{{ $p->nama_produk }}</strong><br>
-                                <small style="color:#666;">{{ $p->deskripsi }}</small>
+                                <small style="color:#c4b5a5;">{{ $p->deskripsi }}</small>
                             </td>
                             <td>Rp {{ number_format($p->harga, 0, ',', '.') }}</td>
                             <td>
                                 @if ($p->stok > 0)
                                     <span
-                                        style="background:#d1e7dd; color:#0f5132; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:bold;">
-                                        ✅ Tersedia
+                                        style="background:rgba(92,184,92,0.16); color:#8ce99a; border:1px solid #5cb85c; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:600; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;">
+                                        <span
+                                            style="width:6px; height:6px; border-radius:50%; background:#8ce99a; display:inline-block;"></span>
+                                        Tersedia
                                     </span>
                                 @else
                                     <span
-                                        style="background:#f8d7da; color:#842029; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:bold;">
-                                        ❌ Habis
+                                        style="background:rgba(224,82,82,0.16); color:#ff9494; border:1px solid #e05252; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:600; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;">
+                                        <span
+                                            style="width:6px; height:6px; border-radius:50%; background:#ff9494; display:inline-block;"></span>
+                                        Habis
                                     </span>
                                 @endif
                             </td>
                             <td>
-                                <a href="{{ route('produk.edit', $p->id) }}" class="btn btn-edit" style="font-size:12px;">
-                                    {{ auth()->user()->role === 'admin' ? 'Edit' : 'Ubah Status' }}
-                                </a>
-                                @if (auth()->user()->role === 'admin')
-                                    <form action="{{ route('produk.destroy', $p->id) }}" method="POST"
-                                        style="display:inline;">
-                                        @csrf @method('DELETE')
-                                        <button type="submit" class="btn btn-hapus" style="font-size:12px;"
-                                            onclick="return confirm('Hapus menu {{ $p->nama_produk }}?')">Hapus</button>
-                                    </form>
-                                @endif
+                                <div style="display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+                                    <a href="{{ route('produk.edit', $p->id) }}" class="btn btn-edit"
+                                        style="font-size:12px;">
+                                        {{ auth()->user()->role === 'admin' ? 'Edit' : 'Ubah Status' }}
+                                    </a>
+                                    @if (auth()->user()->role === 'admin')
+                                        <form action="{{ route('produk.destroy', $p->id) }}" method="POST"
+                                            style="display:inline; margin:0;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-hapus" style="font-size:12px;"
+                                                onclick="return confirm('Hapus menu {{ $p->nama_produk }}?')">Hapus</button>
+                                        </form>
+                                    @endif
+                                </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" style="text-align:center; color:#888; padding:18px;">
+                            <td colspan="6" style="text-align:center; color:#c4b5a5; padding:18px;">
                                 Belum ada menu di kategori ini.
                             </td>
                         </tr>

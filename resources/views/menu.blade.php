@@ -19,32 +19,34 @@
     <header class="site-header">
         <div class="header-inner">
             <a href="{{ route('home') }}" class="brand-logo">
-                <span class="brand-title">Café De’Homebase</span>
-                <span class="brand-tagline">TASTE THE MOMENT</span>
+                <span class="brand-title">Cafe De’Homebase</span>
+                <span class="brand-tagline">NIKMATI SETIAP MOMEN</span>
             </a>
             <nav class="navbar">
-                <a href="{{ route('home') }}">Dashboard</a>
-                <a href="{{ route('menu.publik') }}" style="color: var(--accent-gold);">Daftar Menu</a>
-                <a href="{{ route('home') }}#info-kafe">Ketersediaan & Lokasi</a>
+                <a href="{{ route('home') }}">Beranda</a>
+                <a href="{{ route('menu.publik') }}" style="color: var(--accent-gold);">Menu</a>
+                <a href="{{ route('home') }}#info-kafe">Meja & Lokasi</a>
             </nav>
 
             <div class="user-actions">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="btn btn-tambah" style="margin-bottom:0;">Lanjut Login →</a>
+                    <a href="{{ route('dashboard') }}" class="btn btn-tambah" style="margin-bottom:0;">Masuk Staf →</a>
                 @else
-                    <a href="{{ route('login') }}" class="user-badge">Staff Login</a>
+                    <a href="{{ route('login') }}" class="user-badge">Masuk Staf</a>
                 @endauth
             </div>
         </div>
     </header>
 
     <main class="container" style="padding-top: 36px; padding-bottom: 60px;">
-        <div class="section-header-row" style="margin-bottom: 28px;">
-            <div>
-                <span class="hero-eyebrow">OUR MENU CATALOG</span>
-                <h1 style="font-size: 34px; margin-top: 4px;">Daftar Menu Café De’Homebase</h1>
-            </div>
-            <span style="font-size: 13px; color: var(--text-latte);">*Silakan sebutkan pesananmu di meja kasir</span>
+        <div style="margin-bottom: 32px;">
+            <span class="hero-eyebrow">KATALOG MENU KAMI</span>
+            <h2 style="font-size: 36px; margin: 6px 0 8px; color: #faf3eb;">
+                Menu Cafe De’Homebase
+            </h2>
+            <p style="font-size: 14px; color: rgba(250, 243, 235, 0.65); margin: 0;">
+                Lakukan pemesanan langsung di kasir
+            </p>
         </div>
 
         @foreach ($kategoris as $kategori)
@@ -54,7 +56,7 @@
             @if ($daftarProduk->count() > 0)
                 <div id="kategori-{{ $kategori->id }}" style="margin-bottom: 34px; scroll-margin-top: 24px;">
                     <h3
-                        style="font-size: 22px; color: var(--accent-gold) !important; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border-latte);">
+                        style="font-size: 22px; color: #faf3eb !important; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border-latte);">
                         {{ $kategori->nama_kategori }}
                     </h3>
 
@@ -82,11 +84,12 @@
                                 </div>
 
                                 <p class="menu-showcase-desc">
-                                    {{ $produk->deskripsi ?? 'Menu spesial Café De’Homebase' }}</p>
+                                    {{ $produk->deskripsi ?? 'Menu andalan Cafe De’Homebase' }}</p>
 
                                 <div class="menu-showcase-footer">
                                     <span class="menu-price">Rp {{ number_format($produk->harga, 0, ',', '.') }}</span>
-                                    <span style="font-size: 11.5px; color: var(--text-latte);">Dine-In / Takeaway</span>
+                                    <span style="font-size: 11.5px; color: var(--text-latte);">Di Tempat / Bawa
+                                        Pulang</span>
                                 </div>
                             </div>
                         @endforeach
@@ -96,10 +99,7 @@
         @endforeach
     </main>
 
-    <footer class="footer">
-        <div class="footer-brand">Café De’Homebase</div>
-        <p>© 2026 Café De'Homebase — Jl. Asrama Tribrata, Duri, Riau</p>
-    </footer>
+    @include('partials.footer')
 
 </body>
 

@@ -7,16 +7,18 @@
     <style>
         body {
             font-family: 'Courier New', monospace;
-            background: #f4f4f4;
-            padding: 20px;
+            background: #120c09;
+            padding: 28px 16px;
         }
 
         .struk-box {
             max-width: 340px;
             margin: 0 auto;
-            background: white;
-            padding: 20px;
+            background: #ffffff;
+            color: #1a120d;
+            padding: 22px 20px;
             border: 1px dashed #333;
+            border-radius: 6px;
         }
 
         .center {
@@ -24,13 +26,14 @@
         }
 
         .badge {
-            background: #222;
-            color: white;
-            padding: 6px 10px;
+            background: #1a120d;
+            color: #faf3eb;
+            padding: 6px 12px;
             font-weight: bold;
-            font-size: 16px;
+            font-size: 15px;
             display: inline-block;
-            margin: 8px 0;
+            margin: 10px 0 4px;
+            letter-spacing: 0.5px;
         }
 
         hr {
@@ -42,21 +45,42 @@
         table {
             width: 100%;
             font-size: 14px;
+            border-collapse: collapse;
+        }
+
+        .item-row td {
+            padding-bottom: 8px;
+        }
+
+        .item-row:last-child td {
+            padding-bottom: 0;
+        }
+
+        .total-table td {
+            padding: 2px 0;
         }
 
         .no-print {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 22px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .btn {
-            padding: 10px 16px;
+            padding: 10px 18px;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
-            font-weight: bold;
+            font-family: sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
             text-decoration: none;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
         }
 
         @media print {
@@ -71,6 +95,7 @@
 
             .struk-box {
                 border: none;
+                border-radius: 0;
             }
         }
     </style>
@@ -83,9 +108,9 @@
             <small>Jl. Asrama Tribrata, Duri, Riau</small><br>
             <div class="badge">
                 @if ($order->tipe_pesanan === 'dine-in')
-                    [DINE-IN — {{ strtoupper($order->meja->nomor_meja ?? '-') }}]
+                    DI TEMPAT — {{ strtoupper($order->meja->nomor_meja ?? '-') }}
                 @else
-                    [TAKEAWAY — {{ $order->nomor_antrean }}]
+                    BAWA PULANG — {{ $order->nomor_antrean }}
                 @endif
             </div>
         </div>
@@ -112,14 +137,17 @@
         <hr>
 
         <table>
-            <tr>
-                <td><strong>{{ $order->produk->nama_produk ?? '-' }}</strong><br>
-                    {{ $order->jumlah }} x Rp {{ number_format($order->produk->harga ?? 0, 0, ',', '.') }}
-                </td>
-                <td style="text-align:right; vertical-align:bottom;">
-                    <strong>Rp {{ number_format($order->total_harga, 0, ',', '.') }}</strong>
-                </td>
-            </tr>
+            @foreach ($order->items as $item)
+                <tr class="item-row">
+                    <td>
+                        <strong>{{ $item->produk->nama_produk ?? '-' }}</strong><br>
+                        {{ $item->jumlah }} x Rp {{ number_format($item->harga_satuan, 0, ',', '.') }}
+                    </td>
+                    <td style="text-align:right; vertical-align:bottom; white-space:nowrap;">
+                        <strong>Rp {{ number_format($item->subtotal, 0, ',', '.') }}</strong>
+                    </td>
+                </tr>
+            @endforeach
         </table>
 
         @if ($order->catatan)
@@ -128,24 +156,54 @@
         @endif
 
         <hr>
-        <table>
+        <table class="total-table">
             <tr>
                 <td><strong>TOTAL BAYAR (LUNAS)</strong></td>
-                <td style="text-align:right;"><strong>Rp {{ number_format($order->total_harga, 0, ',', '.') }}</strong>
+                <td style="text-align:right; white-space:nowrap;">
+                    <strong>Rp {{ number_format($order->total_harga, 0, ',', '.') }}</strong>
                 </td>
             </tr>
+
+            @if (($order->metode_pembayaran ?? 'tunai') === 'tunai')
+                <tr>
+                    <td>Tunai (Cash)</td>
+                    <td style="text-align:right; white-space:nowrap;">
+                        Rp {{ number_format($order->uang_dibayar ?? $order->total_harga, 0, ',', '.') }}
+                    </td>
+                </tr>
+                <tr>
+                    <td>Kembalian</td>
+                    <td style="text-align:right; white-space:nowrap;">
+                        Rp {{ number_format($order->kembalian ?? 0, 0, ',', '.') }}
+                    </td>
+                </tr>
+            @else
+                <tr>
+                    <td>Metode Pembayaran</td>
+                    <td style="text-align:right; white-space:nowrap;">QRIS (Uang Pas)</td>
+                </tr>
+            @endif
         </table>
         <hr>
         <div class="center">
-            <small>Terima kasih telah berkunjung ke<br>Café De'Homebase!</small>
+            <small>Terima kasih sudah mampir ke<br>Café De'Homebase!</small>
         </div>
     </div>
 
     <div class="no-print">
-        <button onclick="window.print()" class="btn" style="background:#6f4e37; color:white;">🖨️ Cetak
-            Struk</button>
-        <a href="{{ route('order.index') }}" class="btn" style="background:#ccc; color:#222;">Kembali ke Daftar
-            Order</a>
+        <button onclick="window.print()" class="btn" style="background:#d4a359; color:#120c09;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            Cetak Struk
+        </button>
+        <a href="{{ route('order.index') }}" class="btn"
+            style="background:rgba(250,243,235,0.12); color:#faf3eb; border:1px solid rgba(250,243,235,0.2);">
+            Kembali ke Daftar Pesanan
+        </a>
     </div>
 </body>
 

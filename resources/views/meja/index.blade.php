@@ -7,29 +7,28 @@
 
     @if (auth()->check() && auth()->user()->role === 'admin')
         <div class="card">
-            <h2 style="margin-bottom: 16px;">➕ Tambah Meja Baru (Khusus Owner)</h2>
+            <h2 style="margin-bottom: 16px;">Add new Table</h2>
             <form action="{{ route('meja.store') }}" method="POST"
                 style="display: grid; grid-template-columns: 2fr 1fr auto; gap: 14px; align-items: end;">
                 @csrf
                 <div>
-                    <label style="display:block; font-size:13px; color:var(--text-latte); margin-bottom:6px;">Nomor / Nama
-                        Meja</label>
-                    <input type="text" name="nomor_meja" placeholder="Contoh: Meja 07" required>
+                    <label style="display:block; font-size:13px; color:var(--text-latte); margin-bottom:6px;">Table
+                        Number</label>
+                    <input type="text" name="nomor_meja" placeholder="e.g. : 07" required>
                 </div>
                 <div>
-                    <label style="display:block; font-size:13px; color:var(--text-latte); margin-bottom:6px;">Kapasitas
-                        (Orang)</label>
+                    <label style="display:block; font-size:13px; color:var(--text-latte); margin-bottom:6px;">Seating
+                        Capacity</label>
                     <input type="number" name="kapasitas" value="4" min="1" required>
                 </div>
-                <button type="submit" class="btn btn-tambah" style="margin-bottom: 0; height: 42px;">Simpan Meja</button>
+                <button type="submit" class="btn btn-tambah" style="margin-bottom: 0; height: 42px;">Add Table</button>
             </form>
         </div>
     @endif
 
     <div class="card">
-        <h2 style="margin-bottom: 6px;">🪑 Monitoring & Status Kapasitas Meja</h2>
-        <p style="margin-bottom: 22px; font-size: 13.5px;">Kasir & Pelayan dapat memperbarui status meja secara langsung
-            agar sinkron dengan antrean pelanggan.</p>
+        <h2 style="margin-bottom: 6px;">Table Floor Status</h2>
+        <p style="margin-bottom: 22px; font-size: 13.5px;">Real-time seating availability synced with active orders.</p>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px;">
             @foreach ($mejas as $m)
@@ -63,7 +62,7 @@
                                 {{ $label }}
                             </span>
                         </div>
-                        <p style="font-size: 13px; margin-bottom: 16px;">Kapasitas: <strong>{{ $m->kapasitas }}
+                        <p style="font-size: 13px; margin-bottom: 16px;">Seats: <strong>{{ $m->kapasitas }}
                                 Kursi</strong></p>
                     </div>
 
