@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" style="scroll-behavior: smooth;">
 
 <head>
     <meta charset="UTF-8">
@@ -19,18 +19,19 @@
     <header class="site-header">
         <div class="header-inner">
             <a href="{{ route('home') }}" class="brand-logo">
-                <span class="brand-title">Café De’Homebase</span>
+                <span class="brand-title">Cafe De’Homebase</span>
                 <span class="brand-tagline">TASTE THE MOMENT</span>
             </a>
 
             <nav class="navbar">
-                <a href="#katalog">Daftar Menu</a>
-                <a href="#info-kafe">Ketersediaan & Lokasi</a>
+                <a href="{{ route('home') }}">Dashboard</a>
+                <a href="{{ route('menu.publik') }}" style="color: var(--accent-gold);">Daftar Menu</a>
+                <a href="{{ route('home') }}#info-kafe">Ketersediaan & Lokasi</a>
             </nav>
 
             <div class="user-actions">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="btn btn-tambah" style="margin-bottom:0;">Ke Dashboard →</a>
+                    <a href="{{ route('dashboard') }}" class="btn btn-tambah" style="margin-bottom:0;">Lanjut Login →</a>
                 @else
                     <a href="{{ route('login') }}" class="user-badge">Staff Login</a>
                 @endauth
@@ -48,8 +49,7 @@
                 langsung sebelum memesan di kasir.
             </p>
             <div class="hero-cta-group">
-                <a href="#katalog" class="btn-hero-primary">Lihat Daftar Menu ↓</a>
-                <a href="#info-kafe" class="btn-hero-outline">Cek Meja & Lokasi</a>
+                <a href="{{ route('menu.publik') }}" class="btn-hero-primary">Lihat Daftar Menu →</a>
             </div>
         </section>
 
@@ -70,98 +70,183 @@
                 </div>
             </div>
             <div class="strip-item">
-                <div class="strip-icon">📍</div>
+                <div class="strip-icon">✨</div>
                 <div>
-                    <h4>Jl. Asrama Tribrata</h4>
-                    <p>Duri, Kec. Mandau, Riau</p>
+                    <h4>Quality Beans</h4>
+                    <p>Biji kopi pilihan terbaik Nusantara</p>
                 </div>
             </div>
         </section>
 
-        {{-- Katalog Menu per Kategori --}}
+        {{-- Bagian Kategori Menu --}}
         <section id="katalog" style="margin-bottom: 44px;">
-            <div class="section-header-row">
+            <div class="section-header-row"
+                style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;">
                 <div>
-                    <span class="hero-eyebrow">OUR MENU CATALOG</span>
-                    <h2 style="font-size: 32px;">Pilihan Menu Café De’Homebase</h2>
+                    <span class="hero-eyebrow">OUR MENU</span>
+                    <h2 style="font-size: 32px;">Menu Kami</h2>
                 </div>
-                <span style="font-size: 13px; color: var(--text-latte);">*Silakan sebutkan pesananmu di meja
-                    kasir</span>
+                <a href="{{ route('menu.publik') }}" class="btn-hero-outline"
+                    style="padding: 10px 20px; font-size: 13px;">Lihat Semua Menu →</a>
             </div>
 
-            @foreach ($kategoris as $kategori)
-                @php
-                    $daftarProduk = $kategori->produks ?? ($kategori->produk ?? collect());
-                @endphp
-                @if ($daftarProduk->count() > 0)
-                    <div style="margin-bottom: 34px;">
-                        <h3
-                            style="font-size: 22px; color: var(--accent-gold) !important; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border-latte);">
-                            {{ $kategori->nama_kategori }}
-                        </h3>
+            <div
+                style="
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 16px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #d4a359 #1a120e;
+">
+                @foreach ($kategoris as $kategori)
+                    @php
+                        $fotoKategori = $kategori->produks->first()?->gambar;
+                    @endphp
+                    <a href="{{ route('menu.publik') }}#kategori-{{ $kategori->id }}" class="menu-showcase-card"
+                        style="
+                flex: 0 0 260px;
+                scroll-snap-align: start;
+                text-decoration: none;
+                color: inherit;
+                display: block;
+                overflow: hidden;
+                border: 1px solid var(--border-latte);
+                transition: transform 0.2s, border-color 0.2s;
+            ">
+                        @if ($fotoKategori)
+                            <img src="{{ asset('storage/' . $fotoKategori) }}" alt="{{ $kategori->nama_kategori }}"
+                                class="menu-showcase-img">
+                        @else
+                            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80"
+                                alt="{{ $kategori->nama_kategori }}" class="menu-showcase-img">
+                        @endif
 
-                        <div class="signature-grid">
-                            @foreach ($daftarProduk as $produk)
-                                <div class="menu-showcase-card"
-                                    style="opacity: {{ $produk->stok <= 0 ? '0.6' : '1' }};">
-                                    @if ($produk->gambar)
-                                        <img src="{{ asset('storage/' . $produk->gambar) }}"
-                                            alt="{{ $produk->nama_produk }}" class="menu-showcase-img">
-                                    @else
-                                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80"
-                                            alt="{{ $produk->nama_produk }}" class="menu-showcase-img">
-                                    @endif
+                        <div style="padding: 14px 4px 4px;">
+                            <h3 style="font-size: 20px; color: #faf3eb; margin-bottom: 4px;">
+                                {{ $kategori->nama_kategori }}
+                            </h3>
+                            <p style="font-size: 13px; color: var(--text-latte);">
+                                {{ $kategori->produks_count }} pilihan menu
+                            </p>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        </section>
 
-                                    <div
-                                        style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px;">
-                                        <h4 class="menu-showcase-title">{{ $produk->nama_produk }}</h4>
-                                        @if ($produk->stok > 0)
-                                            <span
-                                                style="background: rgba(92, 184, 92, 0.2); color: #8ce99a; border: 1px solid #5cb85c; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px;">TERSEDIA</span>
-                                        @else
-                                            <span
-                                                style="background: rgba(224, 82, 82, 0.2); color: #ff9494; border: 1px solid #e05252; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px;">HABIS</span>
-                                        @endif
-                                    </div>
+        {{-- Info Lokasi & Jam Operasional (Aesthetic Version) --}}
+        <section id="info-kafe" style="margin-top: 56px; margin-bottom: 48px;">
+            <div
+                style="
+                background: linear-gradient(135deg, #1b120e 0%, #140d0a 100%);
+                border: 1px solid rgba(212, 163, 89, 0.22);
+                border-radius: 24px;
+                padding: 40px 44px;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 40px;
+                align-items: center;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            ">
+                {{-- Kolom Kiri: Lokasi & Jam Buka --}}
+                <div>
+                    <span class="hero-eyebrow" style="letter-spacing: 2px;">VISIT US</span>
+                    <h2 style="font-size: 32px; margin: 6px 0 18px; color: #faf3eb; line-height: 1.2;">
+                        Kunjungi Café De’Homebase
+                    </h2>
 
-                                    <p class="menu-showcase-desc">
-                                        {{ $produk->deskripsi ?? 'Menu spesial Café De’Homebase' }}</p>
-
-                                    <div class="menu-showcase-footer">
-                                        <span class="menu-price">Rp
-                                            {{ number_format($produk->harga, 0, ',', '.') }}</span>
-                                        <span style="font-size: 11.5px; color: var(--text-latte);">Dine-In /
-                                            Takeaway</span>
-                                    </div>
-                                </div>
-                            @endforeach
+                    <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 26px;">
+                        <div style="display: flex; align-items: flex-start; gap: 12px;">
+                            <span style="color: #d4a359; font-size: 16px; margin-top: 2px;">◈</span>
+                            <p
+                                style="margin: 0; color: rgba(250, 243, 235, 0.85); font-size: 14.5px; line-height: 1.6;">
+                                Jl. Asrama Tribrata, Duri, Kec. Mandau,<br>
+                                Kabupaten Bengkalis, Riau
+                            </p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span style="color: #d4a359; font-size: 16px;">◷</span>
+                            <p style="margin: 0; color: rgba(250, 243, 235, 0.85); font-size: 14.5px;">
+                                Setiap Hari • <strong style="color: #faf3eb;">10.00 – 23.00 WIB</strong>
+                            </p>
                         </div>
                     </div>
-                @endif
-            @endforeach
-        </section>
 
-        {{-- Info Lokasi & Jam Operasional --}}
-        <section id="info-kafe" class="card"
-            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: center;">
-            <div>
-                <span class="hero-eyebrow">VISIT US</span>
-                <h2 style="font-size: 26px; margin-bottom: 10px;">Kunjungi Café De’Homebase</h2>
-                <p style="margin-bottom: 14px;">Alamat: <strong>Jl. Asrama Tribrata, Duri, Kec. Mandau, Kabupaten
-                        Bengkalis, Riau</strong></p>
-                <p style="margin-bottom: 18px;">Jam Buka: <strong>Setiap Hari, 10.00 – 23.00 WIB</strong></p>
-                <a href="https://maps.google.com/?q=Jl.+Asrama+Tribrata+Duri+Riau" target="_blank"
-                    class="btn btn-tambah">📍 Buka di Google Maps</a>
-            </div>
-            <div
-                style="background: var(--bg-card-soft); border: 1px solid var(--border-latte); border-radius: 16px; padding: 20px;">
-                <h4 style="font-size: 16px; color: var(--accent-gold) !important; margin-bottom: 8px;">Cara Memesan
-                    (Pay-First)</h4>
-                <ol style="padding-left: 18px; color: var(--text-latte); font-size: 13.5px; line-height: 1.8;">
-                    <li>Pilih menu favoritmu dari katalog di atas (pastikan berstatus <strong>Tersedia</strong>).</li>
-                    <li>Datang ke meja kasir, sebutkan pesanan, dan lakukan pembayaran.</li>
-                    <li>Duduk di meja yang tersedia dan pesananmu akan segera diantar!</li>
-                </ol>
+                    <a href="https://maps.app.goo.gl/FfqcumsNHu6Vp7qC6" target="_blank" rel="noopener noreferrer"
+                        style="
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                        padding: 12px 24px;
+                        background: #d4a359;
+                        color: #120c09;
+                        font-weight: 700;
+                        font-size: 13.5px;
+                        border-radius: 999px;
+                        text-decoration: none;
+                        transition: transform 0.15s, background 0.2s;
+                    "
+                        onmouseover="this.style.background='#e2b974'" onmouseout="this.style.background='#d4a359'">
+                        Buka di Google Maps →
+                    </a>
+                </div>
+
+                {{-- Kolom Kanan: Cara Memesan (Modern Steps) --}}
+                <div
+                    style="
+                    background: rgba(250, 243, 235, 0.03);
+                    border: 1px solid rgba(212, 163, 89, 0.16);
+                    border-radius: 20px;
+                    padding: 28px 30px;
+                ">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(212, 163, 89, 0.14);">
+                        <h4 style="margin: 0; font-size: 16px; color: #d4a359 !important; letter-spacing: 0.5px;">
+                            Cara Memesan
+                        </h4>
+                        <span
+                            style="font-size: 11px; color: #d4a359; border: 1px solid rgba(212, 163, 89, 0.35); padding: 3px 10px; border-radius: 999px; font-weight: 600;">
+                            PAY-FIRST
+                        </span>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 18px;">
+                        <div style="display: flex; align-items: flex-start; gap: 14px;">
+                            <span
+                                style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: rgba(212, 163, 89, 0.65); line-height: 1;">01</span>
+                            <div>
+                                <div style="font-size: 14px; font-weight: 600; color: #faf3eb; margin-bottom: 2px;">
+                                    Pilih Menu Favorit</div>
+                                <div style="font-size: 13px; color: rgba(250, 243, 235, 0.65);">Cek katalog dan pastikan
+                                    menu berstatus <em>Tersedia</em>.</div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: flex-start; gap: 14px;">
+                            <span
+                                style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: rgba(212, 163, 89, 0.65); line-height: 1;">02</span>
+                            <div>
+                                <div style="font-size: 14px; font-weight: 600; color: #faf3eb; margin-bottom: 2px;">
+                                    Pesan & Bayar di Kasir</div>
+                                <div style="font-size: 13px; color: rgba(250, 243, 235, 0.65);">Sebutkan pesananmu di
+                                    meja kasir dan selesaikan pembayaran.</div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: flex-start; gap: 14px;">
+                            <span
+                                style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: rgba(212, 163, 89, 0.65); line-height: 1;">03</span>
+                            <div>
+                                <div style="font-size: 14px; font-weight: 600; color: #faf3eb; margin-bottom: 2px;">
+                                    Duduk & Nikmati</div>
+                                <div style="font-size: 13px; color: rgba(250, 243, 235, 0.65);">Pilih meja yang kosong,
+                                    pesananmu segera kami antar.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>

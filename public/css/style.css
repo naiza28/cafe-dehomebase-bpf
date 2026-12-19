@@ -55,7 +55,7 @@ h3,
     color: var(--text-cream) !important;
 }
 
-/* --- Header & Navbar (Menghilangkan Tulisan Biru) --- */
+/* --- Header & Navbar (Kunci 1 Baris) --- */
 .site-header {
     background: rgba(18, 12, 9, 0.96);
     backdrop-filter: blur(12px);
@@ -66,13 +66,13 @@ h3,
 }
 
 .header-inner {
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 16px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 16px;
 }
 
@@ -81,6 +81,7 @@ h3,
     align-items: center;
     gap: 12px;
     text-decoration: none !important;
+    flex-shrink: 0;
 }
 
 .brand-title {
@@ -102,8 +103,8 @@ h3,
 .navbar {
     display: flex;
     align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
+    gap: 18px;
+    flex-wrap: nowrap;
 }
 
 .navbar a {
@@ -113,6 +114,7 @@ h3,
     padding: 6px 4px;
     position: relative;
     transition: color 0.2s ease;
+    white-space: nowrap;
 }
 
 .navbar a:hover,
@@ -135,6 +137,8 @@ h3,
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .user-badge {
@@ -165,7 +169,7 @@ h3,
     color: #fff;
 }
 
-/* --- Container & Semua Kartu Halaman (Meja, Order, Produk, Laporan, Lokasi) --- */
+/* --- Container & Cards --- */
 .container {
     width: 100%;
     max-width: 1200px;
@@ -184,7 +188,6 @@ h3,
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
 }
 
-/* Menyamakan warna semua kotak statistik/sub-card di halaman Meja & Laporan */
 .card div[style*="background:#fff"],
 .card div[style*="background: #fff"],
 .card div[style*="background:#f9f6f2"],
@@ -306,7 +309,7 @@ textarea:focus {
     border-color: var(--accent-gold) !important;
 }
 
-/* --- Hero & Strip Krem Dashboard --- */
+/* --- Hero & Strip Krem --- */
 .hero-banner {
     position: relative;
     border-radius: 24px 24px 0 0;

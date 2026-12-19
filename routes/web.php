@@ -7,17 +7,27 @@ use App\Http\Controllers\MejaController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProdukController;
 use App\Models\Meja;
+use App\Models\Order;
 use App\Models\Produk;
 use Illuminate\Support\Facades\Route;
 use App\Models\Kategori;
 
 // Halaman Katalog Publik untuk Pelanggan (Tanpa Login)
 Route::get('/', function () {
-    $kategoris = Kategori::with('produks')->get();
-    $mejaTersedia = Meja::where('status', 'tersedia')->count();
-    $totalMeja = Meja::count();
+    $kategoris = Kategori::with(['produks' => function ($q) {
+        $q->whereNotNull('gambar')->take(1);
+    }])->withCount('produks')->get();
+    $mejaTersedia = \App\Models\Meja::where('status', 'tersedia')->count();
+    $totalMeja = \App\Models\Meja::count();
+
     return view('welcome', compact('kategoris', 'mejaTersedia', 'totalMeja'));
 })->name('home');
+
+// Halaman Khusus Daftar Menu Publik (Tanpa Hero Banner)
+Route::get('/menu', function () {
+    $kategoris = Kategori::with('produks')->get();
+    return view('menu', compact('kategoris'));
+})->name('menu.publik');
 
 // Autentikasi Login & Logout
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -25,8 +35,7 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Halaman yang wajib login (Owner & Kasir)
-Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', function () {
+Route::get('/dashboard', function () {
         $totalMeja       = Meja::count();
         $mejaTersedia    = Meja::where('status', 'tersedia')->count();
         $totalProduk     = Produk::count();
@@ -34,13 +43,21 @@ Route::middleware('auth')->group(function () {
         $produkHabis     = Produk::where('stok', 0)->count();
         $signatureMenus  = Produk::where('stok', '>', 0)->take(4)->get();
 
+        // Data Order Live (otomatis berkurang saat status berubah jadi 'selesai' / 'batal')
+        $orderBaru       = Order::where('status', 'baru')->count();
+        $orderDiproses   = Order::where('status', 'diproses')->count();
+        $orderAktif      = Order::whereIn('status', ['baru', 'diproses'])->count();
+
         return view('dashboard', compact(
             'totalMeja',
             'mejaTersedia',
             'totalProduk',
             'produkTersedia',
             'produkHabis',
-            'signatureMenus'
+            'signatureMenus',
+            'orderBaru',
+            'orderDiproses',
+            'orderAktif'
         ));
     })->name('dashboard');
 
@@ -66,4 +83,4 @@ Route::middleware('auth')->group(function () {
     Route::get('/lokasi', function () {
         return view('lokasi');
     })->name('lokasi');
-});
+

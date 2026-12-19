@@ -17,8 +17,8 @@
 
     <header class="site-header">
         <div class="header-inner">
-            <a href="{{ route('dashboard') }}" class="brand-logo">
-                <span class="brand-title">Café De’Homebase</span>
+            <a href="{{ route('home') }}" class="brand-logo" title="Lihat halaman pelanggan">
+                <span class="brand-title">Cafe De’Homebase</span>
                 <span class="brand-tagline">TASTE THE MOMENT</span>
             </a>
 
@@ -36,7 +36,6 @@
                     <a href="{{ route('laporan.index') }}"
                         class="{{ request()->routeIs('laporan.*') ? 'active' : '' }}">Laporan</a>
                 @endif
-                <a href="{{ route('lokasi') }}" class="{{ request()->routeIs('lokasi') ? 'active' : '' }}">Lokasi</a>
             </nav>
 
             @auth
